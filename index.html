@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Computer - Premium Gaming PCs & Components</title>
+    
+    <!-- Bootstrap 5.3.3 CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome for icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+   <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <!-- Dynamic Time Greeting -->
+    <div id="timeGreeting" class="time-greeting"></div>
+
+    <!-- Header Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <!-- Logo -->
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-microchip me-2"></i>Quantum Computer
+            </a>
+            
+            <!-- Mobile toggle button -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <!-- Navigation menu -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fas fa-home me-1"></i>Home</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                            <i class="fas fa-desktop me-1"></i>Products
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">Gaming PCs</a></li>
+                            <li><a class="dropdown-item" href="#">Components</a></li>
+                            <li><a class="dropdown-item" href="#">Accessories</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fas fa-cogs me-1"></i>Build PC</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fas fa-headset me-1"></i>Support</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fas fa-info-circle me-1"></i>About</a>
+                    </li>
+                </ul>
+                
+                <!-- Search bar -->
+                <div class="search-bar me-3">
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Search products..." id="searchInput">
+                        <button class="btn btn-outline-light" type="button" id="searchButton">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Login status and cart -->
+                <div class="d-flex flex-column align-items-end">
+                    <div class="d-flex align-items-center mb-2">
+                        <span class="login-status me-3">
+                            <i class="fas fa-user me-1"></i>
+                            <a href="#" class="btn btn-outline-light btn-sm">Login</a>
+                        </span>
+                        <a href="#" class="text-light me-3">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="badge bg-success">0</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h1 class="hero-title">Unleash Quantum Performance</h1>
+            <p class="hero-subtitle">Premium Gaming PCs and High-Performance Components</p>
+            <button class="btn btn-quantum">
+                <i class="fas fa-rocket me-2"></i>Explore Gaming PCs
+            </button>
+        </div>
+    </section>
+
+    <!-- Product Categories -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5" style="color: var(--quantum-blue);">
+                <i class="fas fa-th-large me-2"></i>Product Categories
+            </h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-desktop"></i>
+                        </div>
+                        <h3 class="category-title">Gaming PCs</h3>
+                        <p class="category-desc">Pre-built gaming systems optimized for maximum performance and visual excellence.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-microchip"></i>
+                        </div>
+                        <h3 class="category-title">Components</h3>
+                        <p class="category-desc">High-end CPUs, GPUs, motherboards, and storage solutions for custom builds.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h3 class="category-title">Build PC</h3>
+                        <p class="category-desc">Custom PC configurator tool to build your perfect gaming or workstation setup.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     <!-- Featured Products -->
+    <section class="py-5" style="background-color: #151515;">
+        <div class="container">
+            <h2 class="text-center mb-5" style="color: var(--quantum-blue);">
+                <i class="fas fa-star me-2"></i>Featured Products
+            </h2>
+            <div id="products-list"  class="row g-4">
+                <div class="col-md-3">
+                    <div class="product-card">
+                        <div class="product-image">
+                             <img src="./images/intel-core-i9.png" alt="Intel Core i9-14900K" class="icon-img">
+                        </div>
+                        <h5 class="text-light">Intel Core i9-14900K</h5>
+                        <p class="text-muted">Ultra AI Powered Processor</p>
+                        <p class="product-price">$549.99</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="./images/view-sonic-24Inches.png" alt="Viewsonic Monitor 24 Inches" class="icon-img">
+                        </div>
+                        <h5 class="text-light">Viewsonic Monitor 24 Inches</h5>
+                        <p class="text-muted">High Performance Monitor</p>
+                        <p class="product-price">$2499.99</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="./images/asus-tuf-rtx-5090.png" alt="Graphic card RTX 5090" class="icon-img">
+                        </div>
+                        <h5 class="text-light">Graphic card RTX 5090</h5>
+                        <p class="text-muted">Gaming Graphic Card</p>
+                        <p class="product-price">$3499.99</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="./images/macbook-air-m4.jpg" alt="Macbook Air M4" class="icon-img">
+                        </div>
+                        <h5 class="text-light">Macbook Air M4</h5>
+                        <p class="text-muted">144Hz Display</p>
+                        <p class="product-price">$2499.99</p>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <button class="btn btn-quantum">View All Products</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Latest News -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5" style="color: var(--quantum-blue);">
+                <i class="fas fa-newspaper me-2"></i>Latest News & Updates
+            </h2>
+            <div class="row g-4">
+                <a id="newsPage" class="col-md-4" href="./news.html">
+                    <div class="news-card">
+                        <div class="news-image">
+                            <i class="fas fa-microchip" style="font-size: 2rem;"></i>
+                        </div>
+                        <div class="p-3">
+                            <h5 class="text-light">RTX 4090 Ti Announcement</h5>
+                            <p class="text-muted">NVIDIA reveals the most powerful consumer GPU yet.</p>
+                            <small class="text-secondary">September 1, 2025</small>
+                        </div>
+                    </div>
+                </a>
+                <a id="newsPage" class="col-md-4" href="./news.html">
+                    <div class="news-card">
+                        <div class="news-image">
+                            <i class="fas fa-image" style="font-size: 2rem;"></i>
+                        </div>
+                        <div class="p-3">
+                            <h5 class="text-light">AMD Ryzen 8000 Series</h5>
+                            <p class="text-muted">New processors deliver unprecedented performance.</p>
+                            <small class="text-secondary">August 28, 2025</small>
+                        </div>
+                    </div>
+                </a>
+                <a id="newsPage" class="col-md-4" href="./news.html">
+                    <div class="news-card">
+                        <div class="news-image">
+                            <i class="fas fa-store" style="font-size: 2rem;"></i>
+                        </div>
+                        <div class="p-3">
+                            <h5 class="text-light">Quantum Store Expansion</h5>
+                            <p class="text-muted">Opening new showroom locations nationwide.</p>
+                            <small class="text-secondary">August 25, 2025</small>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact/Query Form Section -->
+    <section class="py-5" style="background-color: #151515;">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="query-form-panel p-4">
+                        <h4 class="text-light mb-4 text-center">
+                            <i class="fas fa-paper-plane me-2" style="color: var(--quantum-blue);"></i>
+                            Send Us Your Query
+                        </h4>
+                        
+                        <!-- Error Message Area -->
+                        <div id="errorMessageArea" style="display: none;"></div>
+                        
+                        <!-- Success Message Area -->
+                        <div id="successMessageArea" style="display: none;"></div>
+                        
+                        <form id="queryForm" novalidate>
+                            <!-- Name Field (Required) -->
+                            <div class="mb-3">
+                                <label for="customerName" class="form-label text-light">
+                                    Full Name <span class="text-danger">*</span>
+                                </label>
+                                <input type="text" class="form-control query-input" id="customerName" name="name" required>
+                                <div class="invalid-feedback"></div>
+                            </div>
+                            
+                            <!-- Email Field (Required) -->
+                            <div class="mb-3">
+                                <label for="customerEmail" class="form-label text-light">
+                                    Email Address <span class="text-danger">*</span>
+                                </label>
+                                <input type="email" class="form-control query-input" id="customerEmail" name="email" required>
+                                <div class="invalid-feedback"></div>
+                            </div>
+                            
+                            <!-- Phone Field (Required) -->
+                            <div class="mb-3">
+                                <label for="customerPhone" class="form-label text-light">
+                                    Phone Number <span class="text-danger">*</span>
+                                </label>
+                                <input type="tel" class="form-control query-input" id="customerPhone" name="phone" required maxlength="15" pattern="[0-9+\-\s\(\)]+">
+                                <div class="invalid-feedback"></div>
+                                <small class="form-text text-muted">Enter digits only (max 15 characters)</small>
+                            </div>
+                            
+                            <!-- Subject Field -->
+                            <div class="mb-3">
+                                <label for="querySubject" class="form-label text-light">Subject</label>
+                                <select class="form-control query-input" id="querySubject" name="subject">
+                                    <option value="">Select a subject...</option>
+                                    <option value="product-inquiry">Product Inquiry</option>
+                                    <option value="technical-support">Technical Support</option>
+                                    <option value="order-status">Order Status</option>
+                                    <option value="warranty">Warranty Claim</option>
+                                    <option value="general">General Question</option>
+                                    <option value="complaint">Complaint</option>
+                                </select>
+                            </div>
+                            
+                            <!-- Message Field (Required) -->
+                            <div class="mb-4">
+                                <label for="customerMessage" class="form-label text-light">
+                                    Your Message <span class="text-danger">*</span>
+                                </label>
+                                <textarea class="form-control query-input" id="customerMessage" name="message" rows="5" required placeholder="Please describe your query or feedback..." minlength="10"></textarea>
+                                <div class="invalid-feedback"></div>
+                                <small class="form-text text-muted">Minimum 10 characters required</small>
+                            </div>
+                            
+                            <!-- Submit Button -->
+                            <button type="submit" class="btn btn-quantum w-100">
+                                <i class="fas fa-paper-plane me-2"></i>Send Query
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <h5 class="footer-title">Quantum Computer</h5>
+                    <p class="text-light">Your premier destination for high-performance gaming PCs and components.</p>
+                    <div class="d-flex gap-3">
+                        <a href="https://www.facebook.com/" class="footer-link"><i class="fab fa-facebook"></i></a>
+                        <a href="https://twitter.com/" class="footer-link"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/" class="footer-link"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/" class="footer-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <h5 class="footer-title">Products</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="footer-link">Gaming PCs</a></li>
+                        <li><a href="#" class="footer-link">Workstations</a></li>
+                        <li><a href="#" class="footer-link">Components</a></li>
+                        <li><a href="#" class="footer-link">Accessories</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5 class="footer-title">Support</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="footer-link">Contact Us</a></li>
+                        <li><a href="#" class="footer-link">FAQ</a></li>
+                        <li><a href="#" class="footer-link">Warranty</a></li>
+                        <li><a href="#" class="footer-link">Returns</a></li>
+                        <li><a href="#" class="footer-link">Tech Support</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5 class="footer-title">Contact Info</h5>
+                    <ul class="list-unstyled">
+                        <li class="text-light"><i class="fas fa-map-marker-alt me-2"></i>75 Pigdons Rd, Waurn Ponds VIC 3216</li>
+                        <li class="text-light"><i class="fas fa-phone me-2"></i>+61 3 5227 2333</li>
+                        <li class="text-light"><i class="fas fa-envelope me-2"></i><a href="mailto:duc.khang165@gmail.com" class="footer-link">duc.khang165@gmail.com</a></li>
+                        <li class="text-light"><i class="fas fa-clock me-2"></i>Mon-Fri: 9AM-6PM AEST</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: #404040;">
+            <div class="text-center">
+                <p class="text-light mb-0">&copy; 2025 Quantum Computer. All rights reserved. | Last updated: September 2025 | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5.3.3 JavaScript -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+
+    <script src="./script.js"></script>
+
+</body>
+</html>

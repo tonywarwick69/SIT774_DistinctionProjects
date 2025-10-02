@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest News & Updates - Quantum Computer</title>
+    
+    <!-- Bootstrap 5.3.3 CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome for icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        .page-header {
+            background: linear-gradient(135deg, #1A1A1A 0%, #2A2A2A 100%);
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .news-filter-section {
+            background: #2A2A2A;
+            padding: 20px 0;
+            border-bottom: 1px solid #404040;
+        }
+        
+        .filter-btn {
+            background: #333;
+            border: 1px solid #555;
+            color: var(--light-gray);
+            padding: 8px 16px;
+            border-radius: 20px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--quantum-blue);
+            border-color: var(--quantum-blue);
+            color: white;
+        }
+        
+        .news-card {
+            background: #2A2A2A;
+            border: 1px solid #404040;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+        }
+        
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 153, 255, 0.1);
+            border-color: var(--quantum-blue);
+        }
+        
+        .news-image {
+            width: 100%;
+            height: 200px;
+            background: #404040;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+            border-bottom: 1px solid #404040;
+        }
+        
+        .news-category {
+            background: var(--quantum-blue);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        
+        .featured-news {
+            background: #333;
+            border: 2px solid var(--quantum-blue);
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 40px;
+        }
+        
+        .newsletter-section {
+            background: linear-gradient(135deg, var(--electric-purple) 0%, var(--quantum-blue) 100%);
+            padding: 60px 0;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <!-- Logo -->
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-microchip me-2"></i>Quantum Computer
+            </a>
+            
+            <!-- Mobile toggle button -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <!-- Navigation menu -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="fas fa-home me-1"></i>Home</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                            <i class="fas fa-desktop me-1"></i>Products
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">Gaming PCs</a></li>
+                            <li><a class="dropdown-item" href="#">Components</a></li>
+                            <li><a class="dropdown-item" href="#">Accessories</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fas fa-cogs me-1"></i>Build PC</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fas fa-headset me-1"></i>Support</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#"><i class="fas fa-newspaper me-1"></i>News</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fas fa-info-circle me-1"></i>About</a>
+                    </li>
+                </ul>
+                
+                <!-- Search bar -->
+                <div class="search-bar me-3">
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Search news..." id="searchInput">
+                        <button class="btn btn-outline-light" type="button" id="searchButton">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Login status and cart -->
+                <div class="d-flex flex-column align-items-end">
+                    <div class="d-flex align-items-center mb-2">
+                        <span class="login-status me-3">
+                            <i class="fas fa-user me-1"></i>
+                            <a href="#" class="btn btn-outline-light btn-sm">Login</a>
+                        </span>
+                        <a href="#" class="text-light me-3">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="badge bg-success">0</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <section style="background: #2A2A2A; padding: 15px 0;">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="index.html" style="color: var(--quantum-blue);">Home</a></li>
+                    <li class="breadcrumb-item active" style="color: #ccc;">News & Updates</li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="hero-title">Latest News & Updates</h1>
+            <p class="hero-subtitle">Stay updated with the latest technology trends and product announcements</p>
+        </div>
+    </section>
+
+    <!-- News Filter Section -->
+    <section class="news-filter-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <div class="filter-buttons">
+                        <button class="btn filter-btn active" onclick="filterNews('all')">All News</button>
+                        <button class="btn filter-btn" onclick="filterNews('product-releases')">Product Releases</button>
+                        <button class="btn filter-btn" onclick="filterNews('company-updates')">Company Updates</button>
+                        <button class="btn filter-btn" onclick="filterNews('tech-news')">Tech News</button>
+                        <button class="btn filter-btn" onclick="filterNews('reviews')">Reviews</button>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="d-flex">
+                        <input type="text" class="form-control me-2" placeholder="Search articles..." id="newsSearchInput" style="background: #333; border: 1px solid #555; color: var(--light-gray);">
+                        <button class="btn btn-quantum" onclick="searchNews()"><i class="fas fa-search"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Content -->
+    <section class="py-5">
+        <div class="container">
+            <!-- Featured News -->
+            <div class="featured-news mb-5">
+                <div class="row g-0">
+                    <div class="col-md-6">
+                        <div class="news-image" style="height: 300px;">
+                            <i class="fas fa-image" style="font-size: 3rem;"></i>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-4">
+                            <span class="news-category">BREAKING NEWS</span>
+                            <h2 class="text-light mb-3">NVIDIA Announces Revolutionary RTX 5090 Series</h2>
+                            <p class="text-muted mb-3">The latest graphics card series promises unprecedented performance improvements with advanced AI capabilities and ray tracing technology. This groundbreaking release is expected to redefine gaming and professional workstation experiences.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-secondary">Published: September 25, 2025 | By: Tech Editor</small>
+                                <button class="btn btn-quantum btn-sm">Read Full Article</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Regular News Grid -->
+            <div id="newsGrid" class="row g-4">
+                <div class="col-lg-4 col-md-6" data-category="product-releases">
+                    <div class="news-card">
+                        <div class="news-image">
+                            <i class="fas fa-microchip" style="font-size: 2rem;"></i>
+                        </div>
+                        <div class="p-4">
+                            <span class="news-category">PRODUCT RELEASE</span>
+                            <h5 class="text-light mb-2">AMD Ryzen 8000 Series Processors</h5>
+                            <p class="text-muted mb-3">New processors deliver unprecedented performance for gaming and content creation with improved power efficiency.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-secondary">September 20, 2025</small>
+                                <button class="btn btn-outline-light btn-sm">Read More</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-category="company-updates">
+                    <div class="news-card">
+                        <div class="news-image">
+                            <i class="fas fa-store" style="font-size: 2rem;"></i>
+                        </div>
+                        <div class="p-4">
+                            <span class="news-category">COMPANY UPDATE</span>
+                            <h5 class="text-light mb-2">Quantum Computer Store Expansion</h5>
+                            <p class="text-muted mb-3">We're excited to announce the opening of new showroom locations nationwide to better serve our customers.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-secondary">September 15, 2025</small>
+                                <button class="btn btn-outline-light btn-sm">Read More</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-category="tech-news">
+                    <div class="news-card">
+                        <div class="news-image">
+                            <i class="fas fa-memory" style="font-size: 2rem;"></i>
+                        </div>
+                        <div class="p-4">
+                            <span class="news-category">TECH NEWS</span>
+                            <h5 class="text-light mb-2">DDR5 Memory Prices Drop Significantly</h5>
+                            <p class="text-muted mb-3">Great news for PC builders as DDR5 memory modules see their biggest price reduction yet.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-secondary">September 12, 2025</small>
+                                <button class="btn btn-outline-light btn-sm">Read More</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-category="reviews">
+                    <div class="news-card">
+                        <div class="news-image">
+                            <i class="fas fa-star" style="font-size: 2rem;"></i>
+                        </div>
+                        <div class="p-4">
+                            <span class="news-category">REVIEW</span>
+                            <h5 class="text-light mb-2">Intel Core i9-14900K Performance Review</h5>
+                            <p class="text-muted mb-3">Our comprehensive review shows impressive gains in both gaming and productivity tasks.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-secondary">September 10, 2025</small>
+                                <button class="btn btn-outline-light btn-sm">Read More</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-category="product-releases">
+                    <div class="news-card">
+                        <div class="news-image">
+                            <i class="fas fa-desktop" style="font-size: 2rem;"></i>
+                        </div>
+                        <div class="p-4">
+                            <span class="news-category">PRODUCT RELEASE</span>
+                            <h5 class="text-light mb-2">New Gaming Monitor Series Launched</h5>
+                            <p class="text-muted mb-3">Introducing our new line of high-refresh gaming monitors with advanced HDR features.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-secondary">September 8, 2025</small>
+                                <button class="btn btn-outline-light btn-sm">Read More</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-category="tech-news">
+                    <div class="news-card">
+                        <div class="news-image">
+                            <i class="fas fa-hdd" style="font-size: 2rem;"></i>
+                        </div>
+                        <div class="p-4">
+                            <span class="news-category">TECH NEWS</span>
+                            <h5 class="text-light mb-2">PCIe 5.0 SSD Market Analysis</h5>
+                            <p class="text-muted mb-3">The latest generation of storage technology is becoming more mainstream with competitive pricing.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-secondary">September 5, 2025</small>
+                                <button class="btn btn-outline-light btn-sm">Read More</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <nav aria-label="News pagination" class="mt-5">
+                <div class="d-flex justify-content-center">
+                    <ul class="pagination">
+                        <li class="page-item disabled">
+                            <span class="page-link" style="background: #333; border-color: #555; color: #888;">Previous</span>
+                        </li>
+                        <li class="page-item active">
+                            <span class="page-link" style="background: var(--quantum-blue); border-color: var(--quantum-blue);">1</span>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link" href="#" style="background: #333; border-color: #555; color: var(--light-gray);">2</a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link" href="#" style="background: #333; border-color: #555; color: var(--light-gray);">3</a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link" href="#" style="background: #333; border-color: #555; color: var(--light-gray);">Next</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="text-center mt-3">
+                    <small class="text-muted">Showing 1-6 of 24 articles</small>
+                </div>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Newsletter Signup -->
+    <section class="newsletter-section">
+        <div class="container">
+            <h2 class="text-white mb-3">Stay Updated with Latest News</h2>
+            <p class="text-light mb-4">Subscribe to our newsletter and never miss important updates</p>
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <input type="email" class="form-control" placeholder="Enter your email address" style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); color: white;">
+                        <button class="btn btn-quantum" type="button">
+                            <i class="fas fa-envelope me-2"></i>Subscribe
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <h5 class="footer-title">Quantum Computer</h5>
+                    <p class="text-light">Your premier destination for high-performance gaming PCs and components.</p>
+                    <div class="d-flex gap-3">
+                        <a href="https://www.facebook.com/" class="footer-link"><i class="fab fa-facebook"></i></a>
+                        <a href="https://twitter.com/" class="footer-link"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/" class="footer-link"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/" class="footer-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <h5 class="footer-title">Products</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="footer-link">Gaming PCs</a></li>
+                        <li><a href="#" class="footer-link">Workstations</a></li>
+                        <li><a href="#" class="footer-link">Components</a></li>
+                        <li><a href="#" class="footer-link">Accessories</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5 class="footer-title">Support</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="footer-link">Contact Us</a></li>
+                        <li><a href="#" class="footer-link">FAQ</a></li>
+                        <li><a href="#" class="footer-link">Warranty</a></li>
+                        <li><a href="#" class="footer-link">Returns</a></li>
+                        <li><a href="#" class="footer-link">Tech Support</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5 class="footer-title">Contact Info</h5>
+                    <ul class="list-unstyled">
+                        <li class="text-light"><i class="fas fa-map-marker-alt me-2"></i>75 Pigdons Rd, Waurn Ponds VIC 3216</li>
+                        <li class="text-light"><i class="fas fa-phone me-2"></i>+61 3 5227 2333</li>
+                        <li class="text-light"><i class="fas fa-envelope me-2"></i><a href="mailto:duc.khang165@gmail.com" class="footer-link">duc.khang165@gmail.com</a></li>
+                        <li class="text-light"><i class="fas fa-clock me-2"></i>Mon-Fri: 9AM-6PM AEST</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: #404040;">
+            <div class="text-center">
+                <p class="text-light mb-0">&copy; 2025 Quantum Computer. All rights reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5.3.3 JavaScript -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- News Page JavaScript -->
+  <script src="./newsScript.js"></script>
+</body>
+</html>

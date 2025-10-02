@@ -1,0 +1,118 @@
+{
+         "products": [
+                {
+                    "id": 1,
+                    "name": "Viewsonic Monitor 24 Inches",
+                    "price": 2999.99,
+                    "discountPrice": 2499.99,
+                    "image": "images/view-sonic-24Inches.png",
+                    "category": "Monitor",
+                    "rating": 4.0,
+                    "specifications": {
+                        "Screen Size": "24 inches",
+                        "Resolution": "1920x1080 Full HD",
+                        "Refresh Rate": "144Hz",
+                        "Panel Type": "IPS",
+                        "Response Time": "1ms",
+                        "Connectivity": "HDMI, DisplayPort, USB-C",
+                        "HDR Support": "HDR10",
+                        "Warranty": "3 Years"
+                    }
+                },
+                {
+                    "id": 2,
+                    "name": "Graphic card RTX 5090",
+                    "price": 3999.99,
+                    "discountPrice": 3499.99,
+                    "image": "images/asus-tuf-rtx-5090.png",
+                    "category": "VGA",
+                    "rating": 3.8,
+                    "specifications": {
+                        "GPU": "NVIDIA GeForce RTX 5090",
+                        "Memory": "24GB GDDR6X",
+                        "Memory Bus": "384-bit",
+                        "Base Clock": "2230 MHz",
+                        "Boost Clock": "2520 MHz",
+                        "CUDA Cores": "16384",
+                        "Power Consumption": "450W",
+                        "Warranty": "3 Years"
+                    }
+                },
+                {
+                    "id": 3,
+                    "name": "Macbook Air M4",
+                    "price": 2999.99,
+                    "discountPrice": 2499.99,
+                    "image": "images/macbook-air-m4.jpg",
+                    "category": "Laptop",
+                    "rating": 4.5,
+                    "specifications": {
+                        "Processor": "Apple M4 Chip",
+                        "RAM": "16GB Unified Memory",
+                        "Storage": "512GB SSD",
+                        "Display": "13.6-inch Liquid Retina",
+                        "Resolution": "2560x1664",
+                        "Battery Life": "Up to 18 hours",
+                        "Weight": "2.7 pounds",
+                        "Warranty": "1 Year"
+                    }
+                },
+                {
+                    "id": 4,
+                    "name": "Intel Core i9-14900K",
+                    "price": 599.99,
+                    "discountPrice": 549.99,
+                    "image": "images/intel-core-i9.png",
+                    "category": "CPU",
+                    "rating": 4.8,
+                    "specifications": {
+                        "Cores": "24 (8P+16E)",
+                        "Threads": "32",
+                        "Base Clock": "3.2 GHz",
+                        "Max Turbo": "6.0 GHz",
+                        "Cache": "36MB Intel Smart Cache",
+                        "Socket": "LGA1700",
+                        "TDP": "125W",
+                        "Warranty": "3 Years"
+                    }
+                },
+                {
+                    "id": 5,
+                    "name": "ASUS ROG Monitor 27 Inches 144Hz",
+                    "price": 449.99,
+                    "discountPrice": 399.99,
+                    "image": "images/quantum-gaming-pc.jpg",
+                    "category": "Monitor",
+                    "rating": 4.6,
+                    "specifications": {
+                        "Screen Size": "27 inches",
+                        "Resolution": "2560x1440 QHD",
+                        "Refresh Rate": "144Hz",
+                        "Panel Type": "Fast IPS",
+                        "Response Time": "1ms",
+                        "G-SYNC": "Compatible",
+                        "HDR": "HDR400",
+                        "Warranty": "3 Years"
+                    }
+                },
+                {
+                    "id": 6,
+                    "name": "RTX 4080 Gaming Graphics Card",
+                    "price": 1199.99,
+                    "discountPrice": 1099.99,
+                    "image": "images/quantum-gaming-pc.jpg",
+                    "category": "VGA",
+                    "rating": 4.4,
+                    "specifications": {
+                        "GPU": "NVIDIA GeForce RTX 4080",
+                        "Memory": "16GB GDDR6X",
+                        "Memory Bus": "256-bit",
+                        "Base Clock": "2205 MHz",
+                        "Boost Clock": "2505 MHz",
+                        "CUDA Cores": "9728",
+                        "Power Consumption": "320W",
+                        "Warranty": "3 Years"
+                    }
+                }
+            ]
+}
