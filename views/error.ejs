@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error - Quantum Computer Store</title>
+    
+    <!-- Bootstrap 5.3.3 CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome for icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --quantum-blue: #0099FF;
+            --electric-purple: #7B2CBF;
+            --neon-green: #39FF14;
+            --dark-gray: #1A1A1A;
+            --light-gray: #F8F9FA;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--dark-gray) 0%, var(--electric-purple) 100%);
+            color: var(--light-gray);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        .btn-quantum {
+            background: linear-gradient(45deg, var(--quantum-blue), var(--electric-purple));
+            border: none;
+            color: white;
+            font-weight: bold;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-quantum:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 153, 255, 0.4);
+            color: white;
+        }
+        
+        .error-card {
+            background-color: rgba(42, 42, 42, 0.95);
+            border: 1px solid #404040;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 153, 255, 0.3);
+        }
+        
+        .text-quantum {
+            color: var(--quantum-blue);
+        }
+        
+        .error-icon {
+            animation: pulse 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes pulse {
+            from {
+                opacity: 1;
+            }
+            to {
+                opacity: 0.7;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-5">
+                <div class="error-card p-5 text-center">
+                    <div class="error-icon mb-4">
+                        <i class="fas fa-exclamation-triangle text-warning" style="font-size: 4rem;"></i>
+                    </div>
+                    
+                    <h2 class="text-quantum mb-3">Oops! Something went wrong</h2>
+                    
+                    <p class="lead text-light mb-4">
+                        <%= message || 'An unexpected error occurred' %>
+                    </p>
+                    
+                    <div class="d-flex gap-3 justify-content-center flex-wrap">
+                        <a href="/" class="btn btn-quantum">
+                            <i class="fas fa-home me-2"></i>Back to Home
+                        </a>
+                        
+                        <% if (user) { %>
+                            <a href="/dashboard" class="btn btn-outline-primary">
+                                <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                            </a>
+                        <% } else { %>
+                            <a href="/login" class="btn btn-outline-primary">
+                                <i class="fas fa-sign-in-alt me-2"></i>Login
+                            </a>
+                        <% } %>
+                    </div>
+                    
+                    <hr class="my-4" style="border-color: #404040;">
+                    
+                    <div class="">
+                        <small>
+                            <i class="fas fa-info-circle me-1"></i>
+                            If this problem persists, please contact our support team.
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

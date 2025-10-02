@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Quantum Computer Store</title>
+    
+    <!-- Bootstrap 5.3.3 CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome for icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --quantum-blue: #0099FF;
+            --electric-purple: #7B2CBF;
+            --neon-green: #39FF14;
+            --dark-gray: #1A1A1A;
+            --light-gray: #F8F9FA;
+        }
+        
+        body {
+            background-color: var(--dark-gray);
+            color: var(--light-gray);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .navbar {
+            background-color: #000 !important;
+            box-shadow: 0 2px 10px rgba(0, 153, 255, 0.3);
+        }
+        
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--quantum-blue) !important;
+        }
+        
+        .nav-link {
+            color: var(--light-gray) !important;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--neon-green) !important;
+        }
+        
+        .btn-quantum {
+            background: linear-gradient(45deg, var(--quantum-blue), var(--electric-purple));
+            border: none;
+            color: white;
+            font-weight: bold;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-quantum:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 153, 255, 0.4);
+            color: white;
+        }
+        
+        .card {
+            background-color: #2A2A2A;
+            border: 1px solid #404040;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            border-color: var(--quantum-blue);
+            box-shadow: 0 5px 20px rgba(0, 153, 255, 0.2);
+        }
+        
+        .text-quantum {
+            color: var(--quantum-blue);
+        }
+        
+        .stat-card {
+            background: linear-gradient(45deg, var(--quantum-blue), var(--electric-purple));
+            border: none;
+            color: white;
+        }
+        
+        .stat-icon {
+            font-size: 2.5rem;
+            opacity: 0.8;
+        }
+        
+        .table-dark {
+            --bs-table-bg: #2A2A2A;
+            --bs-table-border-color: #404040;
+        }
+        
+        .badge {
+            font-size: 0.75rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <%- include('partials/navbar', { user: user, companyName: companyName }) %>
+
+    <!-- Main Content -->
+    <div class="container mt-4">
+        <!-- Header -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <h1 class="text-quantum">
+                    <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                </h1>
+                <p class="">Welcome back! Here's an overview of your store.</p>
+            </div>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="row mb-4">
+            <div class="col-lg-3 col-md-6 mb-3">
+                <div class="card stat-card p-3">
+                    <div class="d-flex align-items-center">
+                        <div class="me-3">
+                            <i class="fas fa-box stat-icon"></i>
+                        </div>
+                        <div>
+                            <h3 class="mb-0"><%= stats.products || 0 %></h3>
+                            <p class="mb-0">Total Products</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 mb-3">
+                <div class="card stat-card p-3">
+                    <div class="d-flex align-items-center">
+                        <div class="me-3">
+                            <i class="fas fa-comments stat-icon"></i>
+                        </div>
+                        <div>
+                            <h3 class="mb-0"><%= stats.feedback || 0 %></h3>
+                            <p class="mb-0">Total Feedback</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 mb-3">
+                <div class="card stat-card p-3">
+                    <div class="d-flex align-items-center">
+                        <div class="me-3">
+                            <i class="fas fa-star stat-icon"></i>
+                        </div>
+                        <div>
+                            <h3 class="mb-0"><%= stats.avgRating || 'N/A' %></h3>
+                            <p class="mb-0">Avg. Rating</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 mb-3">
+                <div class="card stat-card p-3">
+                    <div class="d-flex align-items-center">
+                        <div class="me-3">
+                            <i class="fas fa-users stat-icon"></i>
+                        </div>
+                        <div>
+                            <h3 class="mb-0">1</h3>
+                            <p class="mb-0">Active Users</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card p-4">
+                    <h4 class="text-quantum mb-3">
+                        <i class="fas fa-bolt me-2"></i>Quick Actions
+                    </h4>
+                    <div class="row">
+                        <div class="col-lg-3 col-md-6 mb-3">
+                            <a href="/products/add" class="btn btn-quantum w-100 p-3">
+                                <i class="fas fa-plus-circle me-2"></i>Add Product
+                            </a>
+                        </div>
+                        <div class="col-lg-3 col-md-6 mb-3">
+                            <a href="/products" class="btn btn-outline-primary w-100 p-3">
+                                <i class="fas fa-edit me-2"></i>Manage Products
+                            </a>
+                        </div>
+                        <div class="col-lg-3 col-md-6 mb-3">
+                            <a href="/feedback/all" class="btn btn-outline-success w-100 p-3">
+                                <i class="fas fa-comments me-2"></i>View Feedback
+                            </a>
+                        </div>
+                        <div class="col-lg-3 col-md-6 mb-3">
+                            <a href="/feedback" class="btn btn-outline-info w-100 p-3">
+                                <i class="fas fa-star me-2"></i>Leave Feedback
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Feedback -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h4 class="text-quantum mb-0">
+                            <i class="fas fa-clock me-2"></i>Recent Feedback
+                        </h4>
+                        <a href="/feedback/all" class="btn btn-outline-primary btn-sm">View All</a>
+                    </div>
+                    
+                    <% if (stats.recentFeedback && stats.recentFeedback.length > 0) { %>
+                        <div class="table-responsive">
+                            <table class="table table-dark table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Customer</th>
+                                        <th>Product</th>
+                                        <th>Rating</th>
+                                        <th>Message</th>
+                                        <th>Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% stats.recentFeedback.forEach(function(feedback) { %>
+                                        <tr>
+                                            <td>
+                                                <strong><%= feedback.name %></strong><br>
+                                                <small class=""><%= feedback.email %></small>
+                                            </td>
+                                            <td>
+                                                <%= feedback.product_name || feedback.item_name || 'Unknown' %>
+                                            </td>
+                                            <td>
+                                                <% for(let i = 0; i < feedback.rating; i++) { %>⭐<% } %>
+                                                <span class="badge bg-primary ms-1"><%= feedback.rating %>/5</span>
+                                            </td>
+                                            <td>
+                                                <% if (feedback.message && feedback.message.length > 50) { %>
+                                                    <%= feedback.message.substring(0, 50) %>...
+                                                <% } else { %>
+                                                    <%= feedback.message || 'No message' %>
+                                                <% } %>
+                                            </td>
+                                            <td>
+                                                <small class="">
+                                                    <%= new Date(feedback.created_at).toLocaleDateString() %>
+                                                </small>
+                                            </td>
+                                        </tr>
+                                    <% }) %>
+                                </tbody>
+                            </table>
+                        </div>
+                    <% } else { %>
+                        <div class="alert alert-info text-center">
+                            <i class="fas fa-info-circle me-2"></i>
+                            No feedback entries yet. Encourage customers to leave reviews!
+                        </div>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

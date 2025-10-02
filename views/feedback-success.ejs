@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback Submitted - <%= companyName || 'Quantum Computer' %></title>
+
+    <!-- Bootstrap 5.3.3 CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --quantum-blue: #0099FF;
+            --electric-purple: #7B2CBF;
+            --neon-green: #39FF14;
+            --dark-gray: #1A1A1A;
+            --light-gray: #F8F9FA;
+        }
+        body {
+            background: linear-gradient(135deg, var(--dark-gray) 0%, var(--electric-purple) 100%);
+            color: var(--light-gray);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+        }
+        .navbar { background-color: #000 !important; box-shadow: 0 2px 10px rgba(0,153,255,0.3); }
+        .navbar-brand { font-size: 1.8rem; font-weight: bold; color: var(--quantum-blue) !important; }
+        .nav-link { color: var(--light-gray) !important; transition: all .3s ease; }
+        .nav-link:hover { color: var(--neon-green) !important; }
+        .btn-quantum { background: linear-gradient(45deg, var(--quantum-blue), var(--electric-purple)); border:none; border-radius:25px; color:white; font-weight:bold; transition:.3s; }
+        .btn-quantum:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,153,255,.4); color:white; }
+        .success-card, .card { background-color: rgba(42,42,42,.95); border:1px solid #404040; border-radius:15px; box-shadow:0 10px 30px rgba(0,153,255,.3); }
+        .table-dark { --bs-table-bg:#2A2A2A; --bs-table-border-color:#404040; }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-microchip me-2"></i><%= companyName || 'Quantum Computer' %>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="/"><i class="fas fa-home me-1"></i>Home</a></li>
+                    <% if (user) { %>
+                        <li class="nav-item"><a class="nav-link" href="/dashboard"><i class="fas fa-tachometer-alt me-1"></i>Dashboard</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/products"><i class="fas fa-desktop me-1"></i>Products</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/feedback/all"><i class="fas fa-comments me-1"></i>Feedback</a></li>
+                    <% } %>
+                    <li class="nav-item"><a class="nav-link active" href="/feedback"><i class="fas fa-star me-1"></i>Leave Feedback</a></li>
+                </ul>
+                <div class="navbar-nav">
+                    <% if (user) { %>
+                        <span class="navbar-text me-3"><i class="fas fa-user me-1"></i>Hello, <%= user.username %>
+                            <% if (user.role === 'admin') { %><span class="badge bg-warning text-dark ms-1">Admin</span><% } %>
+                        </span>
+                        <a href="/logout" class="btn btn-outline-light btn-sm"><i class="fas fa-sign-out-alt me-1"></i>Logout</a>
+                    <% } else { %>
+                        <a href="/login" class="btn btn-outline-light btn-sm"><i class="fas fa-sign-in-alt me-1"></i>Login</a>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <!-- Success message -->
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-8">
+                <div class="success-card p-5 text-center">
+                    <i class="fas fa-check-circle text-success mb-3" style="font-size: 4rem;"></i>
+                    <h1 class="text-success mb-3">Thank You for Your Feedback!</h1>
+                    <p class="lead">Your review has been submitted successfully.</p>
+                    
+                    <% if (avgRating) { %>
+                        <h4 class="text-quantum">Current Average Rating: <%= avgRating %> / 5</h4>
+                        <div class="text-warning" style="font-size:1.5rem;">
+                            <% for (let i=0; i < Math.round(avgRating); i++) { %>⭐<% } %>
+                        </div>
+                    <% } %>
+
+                    <div class="mt-4 d-flex flex-wrap justify-content-center gap-3">
+                        <a href="/" class="btn btn-quantum"><i class="fas fa-home me-2"></i>Back to Home</a>
+                        <a href="/feedback" class="btn btn-outline-primary"><i class="fas fa-plus me-2"></i>Submit Another</a>
+                        <% if (user) { %>
+                            <a href="/feedback/all" class="btn btn-outline-info"><i class="fas fa-list me-2"></i>View All Feedback</a>
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent feedback -->
+        <% if (feedbacks && feedbacks.length > 0) { %>
+            <div class="card p-4">
+                <h3 class="text-quantum mb-4"><i class="fas fa-clock me-2"></i>Recent Feedback</h3>
+                <div class="table-responsive">
+                    <table class="table table-dark table-striped">
+                        <thead>
+                            <tr>
+                                <th>Customer</th><th>Product</th><th>Rating</th><th>Review</th><th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% feedbacks.slice(0,10).forEach(function(fb, idx) { %>
+                                <tr <%= idx===0 ? 'class="table-success"' : '' %>>
+                                    <td><strong><%= fb.name %></strong><br><small><%= fb.email %></small></td>
+                                    <td><%= fb.product_name || fb.item_name || 'Not specified' %></td>
+                                    <td>
+                                        <% for(let i=0;i<fb.rating;i++){ %>⭐<% } %>
+                                        <span class="badge bg-primary ms-2"><%= fb.rating %>/5</span>
+                                    </td>
+                                    <td><%= fb.message && fb.message.length>60 ? fb.message.substring(0,60)+'...' : (fb.message||'') %></td>
+                                    <td><%= new Date(fb.date).toLocaleDateString() %></td>
+                                </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        <% } %>
+        
+        <footer class="text-center mt-5 ">
+            <small>&copy; <%= new Date().getFullYear() %> <%= companyName %> – <%= address %></small>
+        </footer>
+    </div>
+</body>
+</html>

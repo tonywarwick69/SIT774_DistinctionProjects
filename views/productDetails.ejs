@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= product ? product.name : 'Product Details' %> - Quantum Computer Store</title>
+    
+    <!-- Bootstrap 5.3.3 CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome for icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --quantum-blue: #0099FF;
+            --electric-purple: #7B2CBF;
+            --neon-green: #39FF14;
+            --dark-gray: #1A1A1A;
+            --light-gray: #F8F9FA;
+        }
+        
+        body {
+            background-color: var(--dark-gray);
+            color: var(--light-gray);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .navbar {
+            background-color: #000 !important;
+            box-shadow: 0 2px 10px rgba(0, 153, 255, 0.3);
+        }
+        
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--quantum-blue) !important;
+        }
+        
+        .nav-link {
+            color: var(--light-gray) !important;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--neon-green) !important;
+        }
+        
+        .btn-quantum {
+            background: linear-gradient(45deg, var(--quantum-blue), var(--electric-purple));
+            border: none;
+            color: white;
+            font-weight: bold;
+            padding: 12px 30px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-quantum:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 153, 255, 0.3);
+            color: white;
+        }
+        
+        .breadcrumb-section {
+            background: #2A2A2A;
+            padding: 15px 0;
+        }
+        
+        .breadcrumb {
+            background: transparent;
+            margin: 0;
+        }
+        
+        .breadcrumb-item a {
+            color: var(--quantum-blue);
+            text-decoration: none;
+        }
+        
+        .breadcrumb-item.active {
+            color: #ccc;
+        }
+        
+        .product-detail-section {
+            padding: 60px 0;
+            background: linear-gradient(135deg, #1A1A1A 0%, #2A2A2A 100%);
+        }
+        
+        .product-image-container {
+            background: #333;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            border: 2px solid #404040;
+            transition: border-color 0.3s ease;
+        }
+        
+        .product-image-container:hover {
+            border-color: var(--quantum-blue);
+        }
+        
+        .product-main-image {
+            width: 100%;
+            max-width: 400px;
+            height: 400px;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+        
+        .product-info {
+            background: #2A2A2A;
+            border-radius: 15px;
+            padding: 30px;
+            border: 2px solid #404040;
+        }
+        
+        .product-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, var(--quantum-blue), var(--neon-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+        
+        .product-category {
+            display: inline-block;
+            background: var(--quantum-blue);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+        
+        .price-section {
+            margin: 25px 0;
+            padding: 20px;
+            background: #333;
+            border-radius: 10px;
+            border-left: 4px solid var(--neon-green);
+        }
+        
+        .current-price {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--neon-green);
+        }
+        
+        .original-price {
+            font-size: 1.2rem;
+            text-decoration: line-through;
+            color: #888;
+            margin-left: 15px;
+        }
+        
+        .discount-badge {
+            background: #dc3545;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            margin-left: 10px;
+        }
+        
+        .rating-section {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+        }
+        
+        .stars {
+            color: #ffc107;
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .specifications-section {
+            margin-top: 40px;
+            background: #333;
+            border-radius: 15px;
+            padding: 30px;
+        }
+        
+        .spec-title {
+            color: var(--quantum-blue);
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .stock-badge {
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin: 10px 0;
+        }
+        
+        .stock-badge.in-stock {
+            background: rgba(46, 213, 115, 0.2);
+            color: #2ed573;
+            border: 1px solid #2ed573;
+        }
+        
+        .stock-badge.low-stock {
+            background: rgba(255, 193, 7, 0.2);
+            color: #ffc107;
+            border: 1px solid #ffc107;
+        }
+        
+        .stock-badge.out-of-stock {
+            background: rgba(255, 71, 87, 0.2);
+            color: #ff4757;
+            border: 1px solid #ff4757;
+        }
+    </style>
+</head>
+<body>
+  <!-- Navbar -->
+    <%- include('partials/navbar', { user: user, companyName: companyName || 'Quantum Computer' }) %>
+
+    <!-- Breadcrumb -->
+    <section class="breadcrumb-section">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/products">Products</a></li>
+                    <% if (product) { %>
+                        <li class="breadcrumb-item"><a href="/products?category=<%= product.category %>"><%= product.category %></a></li>
+                        <li class="breadcrumb-item active"><%= product.name %></li>
+                    <% } %>
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Product Detail Section -->
+    <section class="product-detail-section">
+        <div class="container">
+            <% if (product) { %>
+                <div class="row g-5">
+                    <!-- Product Image -->
+                    <div class="col-lg-6">
+                        <div class="product-image-container">
+                            <% if (product.image_url) { %>
+                                <img src="<%= product.image_url %>" alt="<%= product.name %>" class="product-main-image">
+                            <% } else { %>
+                                <i class="fas fa-microchip" style="font-size: 8rem; color: #666;"></i>
+                            <% } %>
+                        </div>
+                    </div>
+
+                    <!-- Product Information -->
+                    <div class="col-lg-6">
+                        <div class="product-info">
+                            <h1 class="product-title"><%= product.name %></h1>
+                            <span class="product-category"><%= product.category %></span>
+
+                            <!-- Rating Section -->
+                            <div class="rating-section">
+                                <div class="stars">
+                                    <% if (product.rating > 0) { %>
+                                        <% for(let i = 0; i < Math.floor(product.rating); i++) { %>★<% } %>
+                                        <% if (product.rating % 1 !== 0) { %>★<% } %>
+                                    <% } else { %>
+                                        <span class="">No rating</span>
+                                    <% } %>
+                                </div>
+                                <span class="rating-text ">
+                                    <%= product.rating > 0 ? product.rating.toFixed(1) + ' out of 5' : 'Not rated yet' %>
+                                </span>
+                            </div>
+
+                            <!-- Stock Status -->
+                            <% if (product.stock_quantity > 5) { %>
+                                <span class="stock-badge in-stock">
+                                    <i class="fas fa-check-circle me-1"></i>In Stock (<%= product.stock_quantity %> available)
+                                </span>
+                            <% } else if (product.stock_quantity > 0) { %>
+                                <span class="stock-badge low-stock">
+                                    <i class="fas fa-exclamation-triangle me-1"></i>Low Stock (Only <%= product.stock_quantity %> left!)
+                                </span>
+                            <% } else { %>
+                                <span class="stock-badge out-of-stock">
+                                    <i class="fas fa-times-circle me-1"></i>Out of Stock
+                                </span>
+                            <% } %>
+
+                            <!-- Price Section -->
+                            <div class="price-section">
+                                <% if (product.discount_price && product.discount_price < product.price) { %>
+                                    <span class="current-price">$<%= product.discount_price.toFixed(2) %></span>
+                                    <span class="original-price">$<%= product.price.toFixed(2) %></span>
+                                    <span class="discount-badge">
+                                        -<%= Math.round(((product.price - product.discount_price) / product.price) * 100) %>%
+                                    </span>
+                                <% } else { %>
+                                    <span class="current-price">$<%= product.price.toFixed(2) %></span>
+                                <% } %>
+                            </div>
+
+                            <!-- Description -->
+                            <% if (product.description) { %>
+                                <div class="mt-4">
+                                    <h5 class="text-light mb-3">Description</h5>
+                                    <p class=""><%= product.description %></p>
+                                </div>
+                            <% } %>
+                             <div class="product-actions">
+                                <!-- Quantity Selector -->
+                                <div class="quantity-selector">
+                                    <span class="me-3" style="color: var(--light-gray);">Quantity:</span>
+                                    <button class="quantity-btn" onclick="decreaseQuantity()">
+                                        <i class="fas fa-minus"></i>
+                                    </button>
+                                    <input type="number" class="quantity-input" id="quantityInput" value="1" min="1" max="10">
+                                    <button class="quantity-btn" onclick="increaseQuantity()">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                </div>
+                                <!-- Action Buttons -->
+                                <div class="action-buttons mt-4 d-flex gap-3 flex-wrap">
+                                    
+                                    <% if (user && user.role === 'admin') { %>
+                                        <button class="btn btn-quantum btn-add-cart" onclick="event.stopPropagation(); addToCart('<%= product.id %>')">
+                                            <i class="fas fa-shopping-cart me-2"></i>Add to Cart
+                                        </button>
+                                        <a href="/products/edit/<%= product.id %>" class="btn btn-outline-primary">
+                                            <i class="fas fa-edit me-2"></i>Edit Product
+                                        </a>
+                                    <% } %>
+                                    <a href="/feedback?product=<%= product.id %>" class="btn btn-outline-success">
+                                        <i class="fas fa-star me-2"></i>Leave Review
+                                    </a>
+                                </div>
+                             </div>
+                            
+
+                            <!-- Specifications -->
+                            <div class="specifications-section">
+                                <h3 class="spec-title">
+                                    <i class="fas fa-cog me-2"></i>Product Details
+                                </h3>
+                                <table class="table table-dark table-borderless">
+                                    <tbody>
+                                        <tr>
+                                            <td class="text-light fw-bold">Category</td>
+                                            <td class=""><%= product.category %></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-light fw-bold">Product ID</td>
+                                            <td class="">#<%= product.id %></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-light fw-bold">Stock Status</td>
+                                            <td>
+                                                <% if (product.stock_quantity > 5) { %>
+                                                    <span class="text-success">In Stock</span>
+                                                <% } else if (product.stock_quantity > 0) { %>
+                                                    <span class="text-warning">Limited Stock</span>
+                                                <% } else { %>
+                                                    <span class="text-danger">Out of Stock</span>
+                                                <% } %>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-light fw-bold">Rating</td>
+                                            <td class=""><%= product.rating > 0 ? product.rating.toFixed(1) + '/5.0' : 'Not rated' %></td>
+                                        </tr>
+                                        <% if (product.updated_at) { %>
+                                            <tr>
+                                                <td class="text-light fw-bold">Last Updated</td>
+                                                <td class=""><%= new Date(product.updated_at).toLocaleDateString() %></td>
+                                            </tr>
+                                        <% } %>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            <% } else { %>
+                <div class="text-center py-5">
+                    <i class="fas fa-exclamation-triangle fa-3x mb-3 text-warning"></i>
+                    <h3>Product Not Found</h3>
+                    <p class="">The product you're looking for doesn't exist or has been removed.</p>
+                    <a href="/" class="btn btn-quantum mt-3">
+                        <i class="fas fa-arrow-left me-2"></i>Back to Home
+                    </a>
+                </div>
+            <% } %>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background-color: #000; color: var(--light-gray); padding: 40px 0 20px;">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <h5 style="color: var(--quantum-blue); font-weight: bold;"><%= companyName || 'Quantum Computer' %></h5>
+                    <p class="text-light">Your premier destination for high-performance gaming PCs and components.</p>
+                </div>
+                <div class="col-md-3">
+                    <h5 style="color: var(--quantum-blue); font-weight: bold;">Products</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="/products?category=CPU" style="color: #CCCCCC; text-decoration: none;">CPUs</a></li>
+                        <li><a href="/products?category=VGA" style="color: #CCCCCC; text-decoration: none;">Graphics Cards</a></li>
+                        <li><a href="/products?category=Monitor" style="color: #CCCCCC; text-decoration: none;">Monitors</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5 style="color: var(--quantum-blue); font-weight: bold;">Support</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="/feedback" style="color: #CCCCCC; text-decoration: none;">Feedback</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5 style="color: var(--quantum-blue); font-weight: bold;">Contact</h5>
+                    <p class="text-light"><%= address || '75 Pigdons Rd, Waurn Ponds VIC 3216' %></p>
+                </div>
+            </div>
+            <hr style="border-color: #404040;">
+            <div class="text-center">
+                <p class="text-light mb-0">&copy; 2025 <%= companyName || 'Quantum Computer' %>. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+     <script>
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+         // Quantity controls
+        function increaseQuantity() {
+            const quantityInput = document.getElementById('quantityInput');
+            const currentValue = parseInt(quantityInput.value);
+            if (currentValue < 10) {
+                quantityInput.value = currentValue + 1;
+            }
+        }
+
+        function decreaseQuantity() {
+            const quantityInput = document.getElementById('quantityInput');
+            const currentValue = parseInt(quantityInput.value);
+            if (currentValue > 1) {
+                quantityInput.value = currentValue - 1;
+            }
+        }
+        // Cart functionality
+        async function addToCart(productId) {
+            let currentProduct = await (await fetch(`/api/product/${productId}`)).json();
+            if (!currentProduct) return;
+            
+            const quantity = parseInt(document.getElementById('quantityInput').value);
+            const existingItemIndex = cart.findIndex(item => item.id === currentProduct.id);
+            
+            if (existingItemIndex >= 0) {
+                cart[existingItemIndex].quantity += quantity;
+            } else {
+                cart.push({
+                    id: currentProduct.id,
+                    name: currentProduct.name,
+                    price: currentProduct.discountPrice,
+                    image: currentProduct.image,
+                    quantity: quantity
+                });
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            showToast(`${currentProduct.name} added to cart!`, 'success');
+        }
+
+        // Update cart count
+        function updateCartCount() {
+            const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
+            const cartBadge = document.querySelector('.badge.bg-success');
+            if (cartBadge) {
+                cartBadge.textContent = cartCount;
+            }
+        }
+
+        // Toast notification function
+        function showToast(message, type = 'info') {
+            const existingToast = document.querySelector('.toast');
+            if (existingToast) {
+                existingToast.remove();
+            }
+
+            const toastHtml = `
+                <div class="toast position-fixed top-0 end-0 m-3" role="alert" aria-live="assertive" aria-atomic="true" style="z-index: 9999;">
+                    <div class="toast-header bg-${type === 'success' ? 'success' : 'primary'} text-white">
+                        <i class="fas fa-${type === 'success' ? 'check-circle' : 'info-circle'} me-2"></i>
+                        <strong class="me-auto">Quantum Computer</strong>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast" aria-label="Close"></button>
+                    </div>
+                    <div class="toast-body bg-dark text-light">
+                        ${message}
+                    </div>
+                </div>
+            `;
+
+            document.body.insertAdjacentHTML('beforeend', toastHtml);
+            const toast = new bootstrap.Toast(document.querySelector('.toast'));
+            toast.show();
+        }
+
+        // Smooth scroll for internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Navbar background change on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.backgroundColor = 'rgba(0, 0, 0, 1)';
+            } else {
+                navbar.style.backgroundColor = 'rgba(0, 0, 0, 0.95)';
+            }
+        });
+
+        // Animate elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-on-scroll');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe cards and sections
+        document.querySelectorAll('.card, .stat-item').forEach(el => {
+            observer.observe(el);
+        });
+          // Navigate to product details page
+    function navigateToProduct(productId) {
+        window.location.href = `/product/${productId}`;
+    }
+
+    // Make product cards clickable
+    document.addEventListener('DOMContentLoaded', function() {
+        // Add click handlers to product cards
+        document.querySelectorAll('.product-card').forEach(card => {
+            card.style.cursor = 'pointer';
+            
+            // Get product ID from image src or data attribute
+            const img = card.querySelector('img');
+            if (img && img.alt) {
+                card.addEventListener('click', function(e) {
+                    // Don't navigate if clicking a button
+                    if (e.target.tagName === 'BUTTON' || e.target.closest('button')) {
+                        return;
+                    }
+                    
+                    // Extract product ID from the card's parent or find it in products array
+                    // For now, we'll need to add data-product-id to each card
+                    const productId = this.dataset.productId;
+                    if (productId) {
+                        navigateToProduct(productId);
+                    }
+                });
+            }
+        });
+    });
+    </script>
+</body>
+</html>

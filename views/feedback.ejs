@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leave Feedback - Quantum Computer Store</title>
+    
+    <!-- Bootstrap 5.3.3 CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome for icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --quantum-blue: #0099FF;
+            --electric-purple: #7B2CBF;
+            --neon-green: #39FF14;
+            --dark-gray: #1A1A1A;
+            --light-gray: #F8F9FA;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--dark-gray) 0%, var(--electric-purple) 100%);
+            color: var(--light-gray);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+        }
+        
+        .navbar {
+            background-color: #000 !important;
+            box-shadow: 0 2px 10px rgba(0, 153, 255, 0.3);
+        }
+        
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--quantum-blue) !important;
+        }
+        
+        .nav-link {
+            color: var(--light-gray) !important;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--neon-green) !important;
+        }
+        
+        .btn-quantum {
+            background: linear-gradient(45deg, var(--quantum-blue), var(--electric-purple));
+            border: none;
+            color: white;
+            font-weight: bold;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-quantum:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 153, 255, 0.4);
+            color: white;
+        }
+        
+        .feedback-card {
+            background-color: rgba(42, 42, 42, 0.95);
+            border: 1px solid #404040;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 153, 255, 0.3);
+        }
+        
+        .text-quantum {
+            color: var(--quantum-blue);
+        }
+        
+        .form-control, .form-select {
+            background-color: #333;
+            border: 2px solid #555;
+            color: var(--light-gray);
+            border-radius: 8px;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--quantum-blue);
+            box-shadow: 0 0 0 0.2rem rgba(0, 153, 255, 0.25);
+            background-color: #404040;
+            color: var(--light-gray);
+        }
+        
+        .form-label {
+            font-weight: 500;
+            color: var(--light-gray);
+        }
+        
+        .required {
+            color: #ff4757;
+        }
+        
+        .rating-stars {
+            font-size: 1.5rem;
+            color: #ffd700;
+        }
+        
+        .rating-stars .star {
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #666;
+        }
+        
+        .rating-stars .star:hover,
+        .rating-stars .star.active {
+            color: #ffd700;
+        }
+    </style>
+</head>
+<body>
+   <!-- Navbar -->
+    <%- include('partials/navbar', { user: user, companyName: companyName }) %>
+    
+    <!-- Main Content -->
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="feedback-card p-5">
+                    <!-- Header -->
+                    <div class="text-center mb-5">
+                        <i class="fas fa-star text-quantum" style="font-size: 3rem;"></i>
+                        <h2 class="mt-3 text-quantum">Share Your Experience</h2>
+                        <p class="">Your feedback helps us improve our products and services</p>
+                    </div>
+
+                    <!-- Feedback Form -->
+                    <form action="/feedback/submit" method="POST" id="feedbackForm">
+                        <div class="row">
+                            <!-- Customer Name -->
+                            <div class="col-md-6 mb-3">
+                                <label for="name" class="form-label">
+                                    <i class="fas fa-user me-2"></i>Your Name <span class="required">*</span>
+                                </label>
+                                <input type="text" class="form-control" id="name" name="name" required>
+                            </div>
+                            
+                            <!-- Email -->
+                            <div class="col-md-6 mb-3">
+                                <label for="email" class="form-label">
+                                    <i class="fas fa-envelope me-2"></i>Email Address <span class="required">*</span>
+                                </label>
+                                <input type="email" class="form-control" id="email" name="email" required>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <!-- Product Selection -->
+                            <div class="col-md-8 mb-3">
+                                <label for="product_id" class="form-label">
+                                    <i class="fas fa-box me-2"></i>Product
+                                </label>
+                                <select class="form-select" id="product_id" name="product_id">
+                                    <option value="">Select a product (optional)</option>
+                                    <% if (products && products.length > 0) { %>
+                                        <% products.forEach(function(product) { %>
+                                            <option value="<%= product.id %>"><%= product.name %> - <%= product.category %></option>
+                                        <% }) %>
+                                    <% } %>
+                                </select>
+                            </div>
+                            
+                            <!-- Custom Item Name -->
+                            <div class="col-md-4 mb-3">
+                                <label for="item_name" class="form-label">
+                                    <i class="fas fa-tag me-2"></i>Or Custom Item
+                                </label>
+                                <input type="text" class="form-control" id="item_name" name="item_name" 
+                                       placeholder="Item name">
+                                <small class="form-text ">If not in dropdown</small>
+                            </div>
+                        </div>
+                        
+                        <!-- Purchase Date -->
+                        <div class="mb-3">
+                            <label for="date" class="form-label">
+                                <i class="fas fa-calendar me-2"></i>Purchase Date <span class="required">*</span>
+                            </label>
+                            <input type="date" class="form-control" id="date" name="date" required>
+                        </div>
+                        
+                        <!-- Rating -->
+                        <div class="mb-4">
+                            <label class="form-label">
+                                <i class="fas fa-star me-2"></i>Overall Rating <span class="required">*</span>
+                            </label>
+                            <div class="rating-stars mb-2">
+                                <span class="star" data-rating="1">⭐</span>
+                                <span class="star" data-rating="2">⭐</span>
+                                <span class="star" data-rating="3">⭐</span>
+                                <span class="star" data-rating="4">⭐</span>
+                                <span class="star" data-rating="5">⭐</span>
+                            </div>
+                            <input type="hidden" id="rating" name="rating" required>
+                            <div id="ratingText" class="" style="color: white;"></div>
+                        </div>
+                        
+                        <!-- Message -->
+                        <div class="mb-4">
+                            <label for="message" class="form-label">
+                                <i class="fas fa-comment me-2"></i>Your Feedback <span class="required">*</span>
+                            </label>
+                            <textarea class="form-control" id="message" name="message" rows="5" 
+                                      placeholder="Please share your experience with the product or service..." required style="color: white;"></textarea>
+                        </div>
+                        
+                        <!-- Submit Button -->
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-quantum btn-lg">
+                                <i class="fas fa-paper-plane me-2"></i>Submit Feedback
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <!-- Additional Links -->
+                    <hr class="my-4" style="border-color: #404040;">
+                    
+                    <div class="text-center">
+                        <a href="/" class=" text-decoration-none me-3">
+                            <i class="fas fa-home me-1"></i>Back to Home
+                        </a>
+                        <% if (user) { %>
+                            <a href="/feedback/all" class=" text-decoration-none">
+                                <i class="fas fa-list me-1"></i>View All Feedback
+                            </a>
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Rating system
+        const stars = document.querySelectorAll('.star');
+        const ratingInput = document.getElementById('rating');
+        const ratingText = document.getElementById('ratingText');
+        ratingText.style.color = "#fff";
+        
+        const ratingLabels = {
+            1: 'Poor - Very dissatisfied',
+            2: 'Fair - Somewhat dissatisfied',
+            3: 'Good - Neutral',
+            4: 'Very Good - Satisfied',
+            5: 'Excellent - Very satisfied'
+        };
+        
+        stars.forEach(star => {
+            star.addEventListener('click', function() {
+                const rating = this.getAttribute('data-rating');
+                ratingInput.value = rating;
+                ratingText.textContent = ratingLabels[rating];
+                
+                // Update star display
+                stars.forEach((s, index) => {
+                    if (index < rating) {
+                        s.classList.add('active');
+                    } else {
+                        s.classList.remove('active');
+                    }
+                });
+            });
+            
+            star.addEventListener('mouseover', function() {
+                const rating = this.getAttribute('data-rating');
+                stars.forEach((s, index) => {
+                    if (index < rating) {
+                        s.style.color = '#ffd700';
+                    } else {
+                        s.style.color = '#666';
+                    }
+                });
+            });
+        });
+        
+        // Reset on mouse leave
+        document.querySelector('.rating-stars').addEventListener('mouseleave', function() {
+            const currentRating = ratingInput.value;
+            stars.forEach((s, index) => {
+                if (index < currentRating) {
+                    s.style.color = '#ffd700';
+                } else {
+                    s.style.color = '#666';
+                }
+            });
+        });
+        
+        // Form validation
+        document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+            if (!ratingInput.value) {
+                e.preventDefault();
+                alert('Please select a rating');
+                return false;
+            }
+        });
+    </script>
+</body>
+</html>

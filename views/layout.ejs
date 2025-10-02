@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title || 'Quantum Computer Store' %></title>
+    
+    <!-- Bootstrap 5.3.3 CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome for icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --quantum-blue: #0099FF;
+            --electric-purple: #7B2CBF;
+            --neon-green: #39FF14;
+            --dark-gray: #1A1A1A;
+            --light-gray: #F8F9FA;
+        }
+        
+        body {
+            background-color: var(--dark-gray);
+            color: var(--light-gray);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .navbar {
+            background-color: #000 !important;
+            box-shadow: 0 2px 10px rgba(0, 153, 255, 0.3);
+        }
+        
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--quantum-blue) !important;
+        }
+        
+        .nav-link {
+            color: var(--light-gray) !important;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--neon-green) !important;
+        }
+        
+        .btn-quantum {
+            background: linear-gradient(45deg, var(--quantum-blue), var(--electric-purple));
+            border: none;
+            color: white;
+            font-weight: bold;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-quantum:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 153, 255, 0.4);
+            color: white;
+        }
+        
+        .card {
+            background-color: #2A2A2A;
+            border: 1px solid #404040;
+            border-radius: 10px;
+        }
+        
+        .text-quantum {
+            color: var(--quantum-blue);
+        }
+        
+        .bg-quantum {
+            background: linear-gradient(45deg, var(--quantum-blue), var(--electric-purple));
+        }
+        
+        .footer {
+            background-color: #000;
+            color: var(--light-gray);
+            padding: 40px 0 20px;
+        }
+        
+        .footer-title {
+            color: var(--quantum-blue);
+            font-weight: bold;
+        }
+        
+        .footer-link {
+            color: #CCCCCC;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-link:hover {
+            color: var(--neon-green);
+        }
+    </style>
+</head>
+<body>
+   <!-- Navbar -->
+    <%- include('partials/navbar', { user: user, companyName: companyName }) %>
+    <!-- Main Content -->
+    <main>
+        <%- body %>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <h5 class="footer-title"><%= companyName || 'Quantum Computer' %></h5>
+                    <p class="text-light">Your premier destination for high-performance gaming PCs and components.</p>
+                    <div class="d-flex gap-3">
+                        <a href="https://www.facebook.com/" class="footer-link"><i class="fab fa-facebook"></i></a>
+                        <a href="https://twitter.com/" class="footer-link"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/" class="footer-link"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/" class="footer-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <h5 class="footer-title">Products</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="/products?category=CPU" class="footer-link">CPUs</a></li>
+                        <li><a href="/products?category=VGA" class="footer-link">Graphics Cards</a></li>
+                        <li><a href="/products?category=Monitor" class="footer-link">Monitors</a></li>
+                        <li><a href="/products?category=Laptop" class="footer-link">Laptops</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5 class="footer-title">Support</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="/feedback" class="footer-link">Feedback</a></li>
+                        <li><a href="#" class="footer-link">FAQ</a></li>
+                        <li><a href="#" class="footer-link">Warranty</a></li>
+                        <li><a href="#" class="footer-link">Returns</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5 class="footer-title">Contact Info</h5>
+                    <ul class="list-unstyled">
+                        <li class="text-light"><i class="fas fa-map-marker-alt me-2"></i><%= address || '75 Pigdons Rd, Waurn Ponds VIC 3216' %></li>
+                        <li class="text-light"><i class="fas fa-phone me-2"></i>+61 3 5227 2333</li>
+                        <li class="text-light"><i class="fas fa-envelope me-2"></i><a href="mailto:support@quantumcomputer.com" class="footer-link">support@quantumcomputer.com</a></li>
+                        <li class="text-light"><i class="fas fa-clock me-2"></i>Mon-Fri: 9AM-6PM AEST</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: #404040;">
+            <div class="text-center">
+                <p class="text-light mb-0">&copy; 2025 <%= companyName || 'Quantum Computer' %>. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
